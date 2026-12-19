@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "piiscan"
+dynamic = ["version"]
+description = "离线、低误报的代码隐私信息扫描器（中国 PII 优先），支持 CLI 与 tkinter 界面"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "piiscan contributors" }]
+keywords = ["pii", "privacy", "scanner", "secret", "cli", "tkinter"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+piiscan = "piiscan.cli:main"
+piiscan-gui = "piiscan.gui:main"
+
+[tool.setuptools.packages.find]
+include = ["piiscan*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "piiscan.__version__" }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
